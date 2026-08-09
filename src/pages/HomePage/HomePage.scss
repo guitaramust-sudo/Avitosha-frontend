@@ -1,0 +1,141 @@
+@use '../../../helpers' as h;
+
+.home-page {
+  min-height: 100vh;
+  padding: h.rem(14px);
+  background:
+    radial-gradient(circle at 18% 0%, rgb(255 255 255 / 90%), transparent 30%),
+    h.$color-page;
+
+  &__shell {
+    width: min(100%, h.rem(1500px));
+    min-height: calc(100vh - h.rem(28px));
+    overflow: hidden;
+    margin: 0 auto;
+    border: h.rem(1px) solid rgb(255 255 255 / 80%);
+    border-radius: h.$radius-shell;
+    background: h.$color-surface;
+    box-shadow: h.$shadow-shell;
+  }
+}
+
+.game-state {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  place-items: center;
+  gap: h.rem(12px);
+  padding: h.rem(24px);
+  background: h.$color-page;
+  text-align: center;
+
+  h1,
+  p {
+    margin: 0;
+  }
+
+  button {
+    min-height: h.rem(42px);
+    padding: 0 h.rem(18px);
+    border: 0;
+    border-radius: h.$radius-medium;
+    color: h.$color-white;
+    background: h.$color-primary;
+  }
+
+  &__loader {
+    width: h.rem(38px);
+    height: h.rem(38px);
+    border: h.rem(4px) solid h.$color-primary-light;
+    border-top-color: h.$color-primary;
+    border-radius: 50%;
+    animation: game-spin 800ms linear infinite;
+  }
+}
+
+@keyframes game-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.home-dashboard {
+  display: grid;
+  grid-template-columns: h.rem(285px) minmax(0, 1fr);
+  gap: h.rem(14px);
+  padding: h.rem(14px);
+
+  &__content {
+    display: grid;
+    min-width: 0;
+    align-content: start;
+    gap: h.rem(14px);
+  }
+}
+
+@include h.media-max(1250px) {
+  .home-dashboard {
+    grid-template-areas:
+      'content'
+      'achievements';
+    grid-template-columns: minmax(0, 1fr);
+
+    > .achievements-panel {
+      grid-area: achievements;
+    }
+
+    &__content {
+      grid-area: content;
+    }
+  }
+}
+
+@include h.laptop-small {
+  .home-dashboard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@include h.tablet {
+  .home-dashboard {
+    grid-template-areas:
+      'content'
+      'achievements';
+    grid-template-columns: minmax(0, 1fr);
+
+    > .achievements-panel {
+      grid-area: achievements;
+    }
+
+    &__content {
+      grid-area: content;
+    }
+  }
+}
+
+@include h.mobile {
+  .home-page {
+    padding: 0;
+
+    &__shell {
+      min-height: 100vh;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+
+  .home-dashboard {
+    gap: h.rem(10px);
+    padding: h.rem(10px);
+
+    &__content {
+      gap: h.rem(10px);
+    }
+  }
+}
+
+@include h.mobile-small {
+  .home-dashboard {
+    padding: h.rem(8px);
+  }
+}

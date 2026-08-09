@@ -1,0 +1,326 @@
+@use '../../../helpers' as h;
+
+.achievements-panel {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  border: h.rem(1px) solid h.$color-border;
+  border-radius: h.$radius-large;
+  background: h.$color-surface;
+
+  &.is-collapsed {
+    height: h.rem(54px);
+    align-self: start;
+  }
+
+  &__main {
+    padding: h.rem(22px) h.rem(52px) h.rem(18px) h.rem(14px);
+
+    h2 {
+      margin: 0 0 h.rem(18px);
+      padding: 0 h.rem(4px);
+      font-size: h.rem(18px);
+      font-weight: h.$font-weight-semibold;
+    }
+  }
+}
+
+.panel-kicker {
+  color: h.$color-primary;
+  font-size: h.rem(11px);
+  font-weight: h.$font-weight-bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.task-card {
+  display: grid;
+  gap: h.rem(14px);
+  margin-bottom: h.rem(24px);
+  padding: h.rem(16px);
+  border-radius: h.$radius-medium;
+  background: h.$color-primary-light;
+
+  &__heading {
+    display: flex;
+    justify-content: space-between;
+    gap: h.rem(12px);
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3 {
+      font-size: h.rem(14px);
+    }
+
+    p {
+      margin-top: h.rem(6px);
+      color: h.$color-text-secondary;
+      font-size: h.rem(12px);
+      line-height: 1.45;
+    }
+  }
+
+  &__progress {
+    height: h.rem(7px);
+    overflow: hidden;
+    border-radius: h.$radius-round;
+    background: rgb(255 255 255 / 70%);
+
+    i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: h.$color-primary;
+      transition: width 240ms ease;
+    }
+  }
+
+  &__rewards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: h.rem(6px);
+
+    span {
+      padding: h.rem(5px) h.rem(8px);
+      border-radius: h.$radius-round;
+      background: h.$color-surface;
+      font-size: h.rem(10px);
+      font-weight: h.$font-weight-semibold;
+    }
+  }
+
+  &__action {
+    min-height: h.rem(40px);
+    border: 0;
+    border-radius: h.$radius-medium;
+    color: h.$color-white;
+    background: h.$color-primary;
+    font-weight: h.$font-weight-semibold;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+  }
+
+  &__complete-copy {
+    color: h.$color-text-secondary;
+    font-size: h.rem(13px);
+    line-height: 1.5;
+  }
+}
+
+.achievements-panel__subtitle {
+  margin-top: h.rem(8px) !important;
+}
+
+.task-history {
+  display: grid;
+  gap: h.rem(8px);
+  margin: 0 0 h.rem(24px);
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    border: h.rem(1px) solid h.$color-border;
+    border-radius: h.$radius-medium;
+    overflow: hidden;
+
+    > button {
+      display: grid;
+      width: 100%;
+      grid-template-columns: h.rem(30px) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: h.rem(10px);
+      padding: h.rem(9px);
+      border: 0;
+      color: inherit;
+      background: transparent;
+      cursor: pointer;
+      font: inherit;
+      text-align: left;
+    }
+
+    strong,
+    small {
+      display: block;
+    }
+
+    strong {
+      font-size: h.rem(12px);
+      line-height: 1.35;
+    }
+
+    small {
+      margin-top: h.rem(3px);
+      color: h.$color-text-secondary;
+      font-size: h.rem(10px);
+    }
+
+    i {
+      color: h.$color-text-muted;
+      font-size: h.rem(20px);
+      font-style: normal;
+    }
+
+    &--active {
+      border-color: h.$color-primary;
+      background: h.$color-primary-light;
+    }
+
+    &--completed,
+    &--rewarded {
+      .task-history__stage {
+        color: h.$color-white;
+        background: h.$color-success;
+      }
+    }
+  }
+
+  &__stage {
+    display: grid;
+    width: h.rem(28px);
+    height: h.rem(28px);
+    place-items: center;
+    border-radius: 50%;
+    color: h.$color-primary;
+    background: h.$color-primary-light;
+    font-size: h.rem(11px);
+    font-weight: h.$font-weight-bold;
+  }
+}
+
+.achievement-list {
+  display: grid;
+  gap: h.rem(4px);
+}
+
+.achievement {
+  display: grid;
+  grid-template-columns: h.rem(50px) minmax(0, 1fr) h.rem(24px);
+  align-items: center;
+  gap: h.rem(12px);
+  min-height: h.rem(82px);
+  padding: h.rem(9px) h.rem(4px);
+  border-bottom: h.rem(1px) solid h.$color-border;
+
+  &:last-child {
+    border-bottom: 0;
+  }
+
+  &.is-locked {
+    opacity: 0.52;
+  }
+
+  &__icon {
+    display: grid;
+    width: h.rem(50px);
+    height: h.rem(50px);
+    place-items: center;
+    border: h.rem(1px) solid h.$color-border;
+    border-radius: h.$radius-medium;
+    font-size: h.rem(20px);
+    font-weight: h.$font-weight-bold;
+
+    img {
+      width: h.rem(28px);
+      height: h.rem(28px);
+      object-fit: contain;
+    }
+
+    &--orange {
+      color: h.$color-warning-dark;
+      background: h.$color-warning-light;
+    }
+
+    &--purple {
+      color: h.$color-primary;
+      background: h.$color-primary-light;
+    }
+
+    &--red {
+      color: h.$color-danger;
+      background: h.$color-danger-light;
+    }
+
+    &--blue {
+      color: h.$color-info;
+      background: h.$color-info-light;
+    }
+
+    &--green {
+      color: h.$color-success;
+      background: h.$color-success-light;
+    }
+  }
+
+  &__copy {
+    min-width: 0;
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h3 {
+      margin-bottom: h.rem(6px);
+      font-size: h.rem(13px);
+      font-weight: h.$font-weight-semibold;
+    }
+
+    p {
+      color: h.$color-text-secondary;
+      font-size: h.rem(12px);
+      line-height: 1.45;
+    }
+
+    time {
+      display: block;
+      margin-top: h.rem(5px);
+      color: h.$color-text-muted;
+      font-size: h.rem(10px);
+    }
+  }
+
+  &__complete {
+    display: grid;
+    width: h.rem(22px);
+    height: h.rem(22px);
+    place-items: center;
+    border-radius: 50%;
+    color: h.$color-white;
+    background: h.$color-success;
+    font-size: h.rem(13px);
+    font-weight: h.$font-weight-bold;
+  }
+}
+
+@include h.tablet {
+  .achievements-panel {
+    display: block;
+  }
+}
+
+@include h.mobile {
+  .achievements-panel {
+    display: flex;
+
+    &__main {
+      padding: h.rem(18px) h.rem(48px) h.rem(18px) h.rem(12px);
+    }
+  }
+
+  .achievement {
+    grid-template-columns: h.rem(42px) minmax(0, 1fr) h.rem(22px);
+    gap: h.rem(9px);
+
+    &__icon {
+      width: h.rem(42px);
+      height: h.rem(42px);
+    }
+  }
+}
