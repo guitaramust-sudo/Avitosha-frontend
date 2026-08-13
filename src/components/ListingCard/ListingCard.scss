@@ -1,0 +1,82 @@
+@use '../../../helpers' as h;
+
+.listing-card {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: transform 180ms ease;
+
+  &:hover {
+    transform: translateY(h.rem(-2px));
+  }
+
+  &__body {
+    display: grid;
+    gap: h.rem(5px);
+    padding: h.rem(8px) h.rem(1px) 0;
+
+    > a {
+      min-height: 0;
+      color: h.$color-text;
+      font-size: h.rem(13px);
+      line-height: 1.3;
+      text-decoration: none;
+
+      &:hover {
+        color: h.$color-primary;
+      }
+    }
+
+    > strong {
+      font-size: h.rem(16px);
+    }
+  }
+
+  &__meta {
+    display: flex;
+    min-height: h.rem(24px);
+    align-items: center;
+    justify-content: space-between;
+    gap: h.rem(8px);
+
+    small {
+      overflow: hidden;
+      color: h.$color-text-muted;
+      font-size: h.rem(10px);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  &__action {
+    display: flex;
+    gap: h.rem(8px);
+    padding-top: h.rem(4px);
+
+    > * {
+      flex: 1;
+    }
+  }
+}
+
+.listing-status {
+  display: inline-flex;
+  padding: h.rem(5px) h.rem(8px);
+  border-radius: h.$radius-round;
+  color: h.$color-text-secondary;
+  background: h.$color-surface-muted;
+  font-size: h.rem(9px);
+  font-weight: h.$font-weight-bold;
+
+  &--published {
+    color: h.$color-white;
+    background: h.$color-primary;
+  }
+  &--sold {
+    color: h.$color-white;
+    background: h.$color-success;
+  }
+}

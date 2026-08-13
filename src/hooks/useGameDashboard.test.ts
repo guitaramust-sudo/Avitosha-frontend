@@ -8,7 +8,7 @@ import {
 } from './useGameDashboard'
 
 describe('invalidateGameQueriesForEvents', () => {
-  it('refreshes wallet and retention data for the new realtime events', async () => {
+  it('refreshes daily, pet, wallet and leaderboard data for daily events', async () => {
     const queryClient = new QueryClient()
     const invalidateQueries = vi
       .spyOn(queryClient, 'invalidateQueries')
@@ -30,10 +30,9 @@ describe('invalidateGameQueriesForEvents', () => {
         id: 'quest-event',
         occurredAt: '2026-08-05T10:00:00Z',
         progress: 1,
-        reward: { amount: 5, type: 'AVITO_BONUS' },
+        role: 'BUYER',
         status: 'ACTIVE',
         target: 3,
-        title: 'Найти интересное',
         type: 'DAILY_QUEST_UPDATED',
       },
     ]
@@ -45,6 +44,12 @@ describe('invalidateGameQueriesForEvents', () => {
     })
     expect(invalidateQueries).toHaveBeenCalledWith({
       queryKey: gameQueryKeys.wallet('user-id'),
+    })
+    expect(invalidateQueries).toHaveBeenCalledWith({
+      queryKey: gameQueryKeys.pet('user-id'),
+    })
+    expect(invalidateQueries).toHaveBeenCalledWith({
+      queryKey: gameQueryKeys.leaderboard('user-id'),
     })
   })
 

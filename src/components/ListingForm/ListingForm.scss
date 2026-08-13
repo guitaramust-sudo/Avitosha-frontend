@@ -1,0 +1,220 @@
+@use '../../../helpers' as h;
+
+.listing-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: h.rem(18px);
+  padding: h.rem(24px);
+  border: h.rem(1px) solid h.$color-border;
+  border-radius: h.$radius-xlarge;
+  background: h.$color-surface;
+  box-shadow: h.$shadow-card;
+
+  label {
+    display: grid;
+    gap: h.rem(8px);
+
+    > span {
+      font-size: h.rem(12px);
+      font-weight: h.$font-weight-bold;
+    }
+
+    &.has-error textarea {
+      border-color: h.$color-danger;
+      box-shadow: 0 0 0 h.rem(3px) rgb(255 77 90 / 10%);
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    border: h.rem(1px) solid h.$color-border-strong;
+    border-radius: h.$radius-medium;
+    outline: none;
+    background: h.$color-surface;
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+
+    &:focus {
+      border-color: h.$color-primary;
+      box-shadow: 0 0 0 h.rem(3px) rgb(0 170 255 / 12%);
+    }
+  }
+
+  input,
+  select {
+    min-height: h.rem(46px);
+    padding: 0 h.rem(13px);
+  }
+  textarea {
+    resize: vertical;
+    padding: h.rem(13px);
+  }
+
+  small {
+    color: h.$color-text-muted;
+    font-size: h.rem(10px);
+  }
+
+  &__wide {
+    grid-column: 1 / -1;
+  }
+
+  &__error {
+    color: h.$color-danger;
+    font-size: h.rem(11px);
+    font-weight: h.$font-weight-semibold;
+  }
+
+  &__failed-uploads {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: h.rem(12px);
+    padding: h.rem(11px) h.rem(13px);
+    border-radius: h.$radius-medium;
+    color: h.$color-danger;
+    background: h.$color-danger-light;
+    font-size: h.rem(11px);
+
+    span {
+      overflow-wrap: anywhere;
+    }
+
+    button {
+      flex: 0 0 auto;
+      min-height: h.rem(34px);
+      padding: 0 h.rem(12px);
+      border: h.rem(1px) solid currentcolor;
+      border-radius: h.$radius-small;
+      color: inherit;
+      background: h.$color-white;
+      font-weight: h.$font-weight-bold;
+      cursor: pointer;
+
+      &:disabled {
+        cursor: wait;
+        opacity: 0.6;
+      }
+    }
+  }
+
+  &__photo-field {
+    display: grid;
+    gap: h.rem(8px);
+
+    > span {
+      font-size: h.rem(12px);
+      font-weight: h.$font-weight-bold;
+    }
+  }
+
+  &__photo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    span {
+      font-size: h.rem(12px);
+      font-weight: h.$font-weight-bold;
+    }
+  }
+
+  &__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(h.rem(110px), 1fr));
+    gap: h.rem(10px);
+
+    figure {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      margin: 0;
+      border-radius: h.$radius-medium;
+      background: h.$color-border;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    button {
+      position: absolute;
+      top: h.rem(6px);
+      right: h.rem(6px);
+      width: h.rem(28px);
+      height: h.rem(28px);
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: h.$color-white;
+      background: rgb(0 0 0 / 65%);
+      font-size: h.rem(20px);
+      line-height: 1;
+      cursor: pointer;
+    }
+  }
+
+  &__photo-upload {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    min-height: h.rem(42px);
+    padding: 0 h.rem(16px);
+    overflow: hidden;
+    border: h.rem(1px) solid h.$color-primary;
+    border-radius: h.$radius-medium;
+    color: h.$color-primary;
+    font-weight: h.$font-weight-semibold;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      width: h.rem(1px);
+      height: h.rem(1px);
+      opacity: 0;
+    }
+
+    &:has(input:disabled) {
+      cursor: wait;
+      opacity: 0.6;
+    }
+  }
+
+  > button {
+    min-height: h.rem(46px);
+    border: 0;
+    border-radius: h.$radius-medium;
+    color: h.$color-white;
+    background: h.$color-primary;
+    font-weight: h.$font-weight-bold;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: wait;
+      opacity: 0.65;
+    }
+  }
+}
+
+@include h.mobile {
+  .listing-form {
+    grid-template-columns: 1fr;
+    padding: h.rem(16px);
+
+    &__wide {
+      grid-column: auto;
+    }
+
+    &__failed-uploads {
+      align-items: stretch;
+      flex-direction: column;
+    }
+  }
+}

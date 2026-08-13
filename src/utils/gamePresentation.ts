@@ -35,6 +35,8 @@ export const taskActionLabels: Record<ActionType, string> = {
   MESSAGE_SENT: 'Написать продавцу',
   AD_CREATED: 'Разместить объявление',
   DELIVERY_USED: 'Использовать доставку',
+  LISTING_IMPROVED: 'Улучшить объявление',
+  LISTING_SOLD: 'Оформить покупку',
   REVIEW_LEFT: 'Оставить отзыв',
   BOOKING_CREATED: 'Создать бронирование',
 }
@@ -108,6 +110,13 @@ export const formatGameDateTime = (value: string) => {
 
 export const getGameEventMessage = (events: GameEvent[]) => {
   const messages: Array<{ priority: number; text: string }> = []
+  const hasDetailedRewardMessage = events.some((event) =>
+    [
+      'TASK_COMPLETED',
+      'DAILY_QUEST_COMPLETED',
+      'DAILY_GOAL_COMPLETED',
+    ].includes(event.type),
+  )
 
   events.forEach((event) => {
     switch (event.type) {
@@ -143,7 +152,10 @@ export const getGameEventMessage = (events: GameEvent[]) => {
         })
         break
       case 'TASK_COMPLETED':
-        messages.push({ priority: 70, text: 'Задание выполнено' })
+        messages.push({
+          priority: 70,
+          text: `Ты выполнил ${event.taskTitle ? `задание «${event.taskTitle}»` : 'задание'}! Ура! Теперь ты получил ${formatTaskReward(event.xpReward, event.avitoRewardAmount)}`,
+        })
         break
       case 'REWARD_CATALOG_UNLOCKED':
         messages.push({
@@ -152,6 +164,7 @@ export const getGameEventMessage = (events: GameEvent[]) => {
         })
         break
       case 'AVITO_REWARD_EARNED':
+        if (hasDetailedRewardMessage) break
         messages.push({
           priority: 68,
           text: `Получено ${event.amount} Avito-бонусов`,
@@ -160,7 +173,19 @@ export const getGameEventMessage = (events: GameEvent[]) => {
       case 'DAILY_QUEST_COMPLETED':
         messages.push({
           priority: 72,
-          text: `Ежедневное задание выполнено: ${event.title}`,
+          text: `Ты выполнил задание «${event.title}»! Ура! Теперь ты получил ${event.xpReward} XP`,
+        })
+        break
+      case 'DAILY_GOAL_COMPLETED':
+        messages.push({
+          priority: 82,
+          text: `Дневная цель выполнена: +${event.xpReward} XP`,
+        })
+        break
+      case 'BALANCED_DAY_COMPLETED':
+        messages.push({
+          priority: 78,
+          text: `Сбалансированный день: +${event.rewardAmount} Avito-бонуса`,
         })
         break
       case 'DAILY_QUEST_UPDATED':
@@ -172,9 +197,13 @@ export const getGameEventMessage = (events: GameEvent[]) => {
       case 'STREAK_UPDATED':
         messages.push({
           priority: 45,
-          text: event.reset
-            ? 'Серия дней началась заново'
-            : `Серия: ${event.current} дней подряд`,
+          text: event.protectionEarned
+            ? `Серия: ${event.current} дней · получен щит`
+            : event.protectionUsed
+              ? `Серия сохранена щитом: ${event.current} дней`
+              : event.reset
+                ? 'Серия дней началась заново'
+                : `Серия: ${event.current} дней подряд`,
         })
         break
       case 'STORY_STAGE_COMPLETED':
@@ -184,6 +213,7 @@ export const getGameEventMessage = (events: GameEvent[]) => {
         })
         break
       case 'XP_EARNED':
+        if (hasDetailedRewardMessage) break
         messages.push({ priority: 60, text: `Получено ${event.amount} XP` })
         break
       case 'PET_MOOD_CHANGED':
@@ -204,6 +234,27 @@ export const getGameEventMessage = (events: GameEvent[]) => {
           text: `Рейтинг: ${event.delta >= 0 ? '+' : ''}${event.delta} очков`,
         })
         break
+      case 'LISTING_FAVORITED':
+        messages.push({
+          priority: 12,
+          text: 'Объявление добавлено в избранное',
+        })
+        break
+      case 'SELLER_CONTACTED':
+        messages.push({ priority: 12, text: 'Сообщение продавцу отправлено' })
+        break
+      case 'LISTING_PUBLISHED':
+        messages.push({ priority: 12, text: 'Объявление опубликовано' })
+        break
+      case 'LISTING_IMPROVED':
+        messages.push({ priority: 12, text: 'Качество объявления улучшено' })
+        break
+      case 'LISTING_SOLD':
+        messages.push({ priority: 12, text: 'Покупка оформлена' })
+        break
+      case 'DELIVERY_USED':
+        messages.push({ priority: 12, text: 'Авито Доставка подключена' })
+        break
     }
   })
 
@@ -217,3 +268,25 @@ export const getGameEventMessage = (events: GameEvent[]) => {
 
   return uniqueMessages.slice(0, 3).join(' · ') || 'Прогресс Авитоши обновлён'
 }
+
+const formatTaskReward = (xpReward?: number, avitoRewardAmount?: number) => {
+  const rewards: string[] = []
+  if (xpReward) rewards.push(`${xpReward} XP`)
+  if (avitoRewardAmount) {
+    rewards.push(`${avitoRewardAmount} Avito-бонусов`)
+  }
+  return rewards.join(' и ') || 'награду'
+}
+
+const productOnlyEventTypes = new Set<GameEvent['type']>([
+  'LISTING_VIEWED',
+  'LISTING_FAVORITED',
+  'SELLER_CONTACTED',
+  'LISTING_PUBLISHED',
+  'LISTING_IMPROVED',
+  'LISTING_SOLD',
+  'DELIVERY_USED',
+])
+
+export const hasNotifiableGameEvent = (events: GameEvent[]) =>
+  events.some((event) => !productOnlyEventTypes.has(event.type))
